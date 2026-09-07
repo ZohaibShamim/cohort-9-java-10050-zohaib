@@ -1,4 +1,4 @@
-﻿#!/bin/bash
+#!/bin/bash
 # Runs the SQL init script using the SA_PASSWORD environment variable.
 # The password is passed via -P flag — no shell interpolation of special chars.
 set -e

@@ -235,26 +235,13 @@ git clone <repository-url>
 cd cohort-9-java-10050-zohaib
 ```
 
-### 2. Create your `.env` file
-
-```bash
-cp .env.example .env
-```
-
-Edit `.env` and set your passwords (or leave the defaults for local dev):
-
-```env
-SA_PASSWORD=YourStrongSAPassword1!
-DB_USERNAME=contact_app_user
-DB_PASSWORD=AppUser@2024!
-JWT_SECRET=bXktc3VwZXItc2VjcmV0LWtleS0zMi1ieXRlcy1sb25nISE
-```
-
-### 3. Build and start
+### 2. Build and start
 
 ```bash
 docker compose up --build
 ```
+
+No `.env` file needed — sensible defaults are built into `docker-compose.yml`. If you want to override any value (e.g. use your own passwords), copy `.env.example` to `.env` and edit it before running.
 
 First build takes 5–10 minutes (Maven downloads dependencies, Node installs packages). Subsequent starts are fast:
 
@@ -262,7 +249,7 @@ First build takes 5–10 minutes (Maven downloads dependencies, Node installs pa
 docker compose up
 ```
 
-### 4. Open the application
+### 3. Open the application
 
 | Service | URL |
 |---|---|
@@ -270,7 +257,7 @@ docker compose up
 | **Backend API** | http://localhost:8080 |
 | **SQL Server** | localhost:1433 |
 
-### 5. Stop
+### 4. Stop
 
 ```bash
 docker compose down

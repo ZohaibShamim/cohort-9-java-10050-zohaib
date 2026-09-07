@@ -8,7 +8,7 @@ services:
     container_name: contact_mgmt_sqlserver
     environment:
       ACCEPT_EULA: "Y"
-      SA_PASSWORD: "${SA_PASSWORD}"
+      SA_PASSWORD: "${SA_PASSWORD:-YourStrongSAPassword1!}"
       MSSQL_PID: Developer
     ports:
       - "1433:1433"
@@ -23,7 +23,7 @@ services:
         - -U
         - sa
         - -P
-        - "${SA_PASSWORD}"
+        - "${SA_PASSWORD:-YourStrongSAPassword1!}"
         - -C
         - -Q
         - "SELECT 1"
@@ -44,7 +44,7 @@ services:
       sqlserver:
         condition: service_healthy
     environment:
-      SA_PASSWORD: "${SA_PASSWORD}"
+      SA_PASSWORD: "${SA_PASSWORD:-YourStrongSAPassword1!}"
     volumes:
       - ./database/init:/init:ro
     entrypoint: /bin/bash
@@ -65,9 +65,9 @@ services:
         condition: service_completed_successfully
     environment:
       SPRING_PROFILES_ACTIVE: docker
-      DB_USERNAME: "${DB_USERNAME}"
-      DB_PASSWORD: "${DB_PASSWORD}"
-      JWT_SECRET: "${JWT_SECRET}"
+      DB_USERNAME: "${DB_USERNAME:-contact_app_user}"
+      DB_PASSWORD: "${DB_PASSWORD:-AppUser@2024!}"
+      JWT_SECRET: "${JWT_SECRET:-bXktc3VwZXItc2VjcmV0LWtleS0zMi1ieXRlcy1sb25nISE=}"
     ports:
       - "8080:8080"
     volumes:

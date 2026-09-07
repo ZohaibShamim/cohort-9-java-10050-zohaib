@@ -14,19 +14,8 @@ import ContactDetailPage  from './pages/ContactDetailPage';
 
 import PrivateRoute from './components/common/PrivateRoute';
 import Navbar       from './components/common/Navbar';
-import { useAuth }  from './hooks/useAuth';
 
 function AppContent() {
-  const { loading } = useAuth();
-
-  if (loading) {
-    return (
-      <div style={{ display: 'flex', justifyContent: 'center', paddingTop: '120px' }}>
-        <span>Loading...</span>
-      </div>
-    );
-  }
-
   return (
     <Routes>
       <Route path="/"         element={<HomePage />} />

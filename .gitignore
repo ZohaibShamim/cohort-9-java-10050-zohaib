@@ -36,6 +36,7 @@ frontend/yarn-error.log*
 # ===========================
 # Environment & Secrets
 # ===========================
+
 .env
 .env.*
 !.env.example
